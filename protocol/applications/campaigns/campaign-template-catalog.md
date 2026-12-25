@@ -30,11 +30,41 @@ authority when they differ.
 2. **Parameter versus family.** A value is a parameter only when the executing
    family reads it from the committed rule. A value baked into a circuit as a
    constant is not a parameter, however it is labelled.
-3. **Positive only.** Every runnable template proves that qualifying purchases
-   exist. No template proves absence. Templates whose meaning includes "has not
-   purchased" are `BLOCKED — COVERAGE` until an adopted completeness authority
-   and a non-membership relation exist; their evaluation is `INDETERMINATE`,
-   never `NOT_SATISFIED`.
+3. **Absence is answered from the Crinkl purchase tree.** "Has not purchased"
+   always means: has not purchased within the Crinkl ecosystem. The declared
+   universe of an `ABSENCE_NON_MEMBERSHIP` requirement is the Crinkl anchored
+   purchase tree at one signed checkpoint. That checkpoint is the boundary
+   required by [section 7 of the campaigns page](README.md#7-absence-and-observable-history)
+   and the declared scope of the
+   [`EvidenceCompletenessPolicyV1`](../conditions/buyer-state-evaluation-policies-v1.md)
+   in both of its proof modes.
+   The universe is exactly what the tree holds at that checkpoint, so the
+   tree answers the question:
+   - `NOT_SATISFIED` when the tree holds a matching purchase of the subject
+     inside the window;
+   - `SATISFIED` when it holds none;
+   - `INDETERMINATE` only when the checkpoint, the subject binding or a
+     referenced policy is missing, stale or unverifiable. `INDETERMINATE` is
+     never the standing answer of a template because the template is about
+     absence.
+
+   A purchase the tree does not hold, and a purchase it holds without the
+   product fact the statement asks about, are not matches and do not make the
+   result `INDETERMINATE`. An invalidated purchase is not a match. A corrected
+   purchase counts as corrected. The claim stays bounded: "no match in the
+   Crinkl purchase tree at this checkpoint", never global nonexistence.
+
+   Two things are kept apart:
+   - **The answer is available.** An evaluator reads the tree at the
+     checkpoint and signs the result, bound to the checkpoint it read. Its
+     proof mode is `SIGNED_COVERAGE_ATTESTATION`.
+   - **A zero-knowledge proof of that answer is not built.**
+     `COMMITTED_UNIVERSE_NON_MEMBERSHIP` is unchanged and stays reserved for
+     it: a verifiable non-membership proof over the same tree. No registered
+     family proves absence, the form of such a proof is open, and no absence
+     result is accepted on chain. Under rule 1 an absence template is
+     therefore answerable, not runnable as a proof family. Every registered
+     family below proves that qualifying purchases exist.
 4. **Purpose slot.** `AUDIENCE` templates fill `CampaignEpochV2.audienceRuleRef`
    and qualify who may be offered something; `CONVERSION` templates fill
    `conversionRuleRef` and establish the purchase a Campaign pays for. The same
@@ -72,9 +102,9 @@ registered family.
 | Spend intensity | `SPEND_VALIDITY` + `FREQUENCY_INTENSITY` (`BUYER_STATE_SPEND_TOTAL_CENTS_GTE_V1`) | threshold, currency, window | `AUDIENCE` | none | statement adopted; no family |
 | Market buyer | `SPEND_VALIDITY` + `MARKET_CONTEXT` (`BUYER_STATE_PURCHASE_IN_MARKET_V1`) | market entity; window | `AUDIENCE` | none | statement adopted; no family; store geography, not residence |
 | Competitor-category buyer, positive | `SPEND_VALIDITY` + `FREQUENCY_INTENSITY` over a competitor category set | `N` = 2 through 8; window start = `-365..0`, end = `0`; category set | `AUDIENCE` | parameterized purchase count | S2 is `AUDIENCE` only; exact immutable committed sets are required, structural compiler dispatch is merged, and a current-identity proof is pending (historical offline evidence is retained) |
-| Conquest, new-to-brand | competitor-category buyer + `ABSENCE_NON_MEMBERSHIP` on the sponsor brand | as above + coverage window | `AUDIENCE` | none | `BLOCKED — COVERAGE` |
-| New-to-brand | `ABSENCE_NON_MEMBERSHIP` on one brand within a coverage window | brand set; coverage window | `AUDIENCE` | none | `BLOCKED — COVERAGE` |
-| Lapsed buyer | prior brand purchase + `ABSENCE_NON_MEMBERSHIP` since a cutoff | brand set; lapse window; coverage window | `AUDIENCE` | none | `BLOCKED — COVERAGE` |
+| Conquest, new-to-brand | competitor-category buyer + `ABSENCE_NON_MEMBERSHIP` on the sponsor brand | as above + coverage window | `AUDIENCE` | none | sponsor-absence leg: answered from the Crinkl purchase tree at a signed checkpoint (reading rule 3), evaluator-signed, non-production; no zero-knowledge family. Competitor leg: as the row above |
+| New-to-brand | `ABSENCE_NON_MEMBERSHIP` on one brand within a coverage window | brand set; coverage window | `AUDIENCE` | none | answered from the Crinkl purchase tree at a signed checkpoint (reading rule 3), evaluator-signed, non-production; no zero-knowledge family |
+| Lapsed buyer | prior brand purchase + `ABSENCE_NON_MEMBERSHIP` since a cutoff | brand set; lapse window; coverage window | `AUDIENCE` | none | answered by the same rule (reading rule 3); no lapsed statement profile is published yet, so no evaluator runs it; no zero-knowledge family |
 | Treated buyer | any positive template + `provenanceRequirement.acceptedEvidenceClasses = [CAMPAIGN_INFLUENCED]` with an authenticated exposure link | exposure policy | `AUDIENCE` | distinct purchase count, audience (registered V1 and V2 profiles) | non-production |
 | Verified conversion after qualification | an admitted count `AUDIENCE` template + an exact-product or product-set `CONVERSION` template in one signed Epoch | both sets of parameters | both slots | separately compiled audience and conversion legs | an Epoch can bind and compile both rule references, but no registered profile binds them into one composed proof or execution capability |
 
@@ -92,8 +122,8 @@ template that needs it is design only until a composition profile is adopted.
 - It is not a runtime capability. Family maturity differs: atomic exact-product
   and the fixed V1 audience count have Devnet evidence; S1 and S2 do not.
 - It is not a business claim. A runnable template proves that qualifying
-  purchases exist; it does not prove complete history, absence, neutrality,
-  causal lift or market supply.
+  purchases exist; it does not prove complete history, absence outside the
+  Crinkl purchase tree, neutrality, causal lift or market supply.
 
 ## Sources
 

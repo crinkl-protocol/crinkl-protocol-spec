@@ -257,11 +257,9 @@ profile.
 
 The following remain unavailable and must evaluate to `INDETERMINATE`:
 
-- product, brand, category, or competitor claims outside the exact
+- positive product, brand, category, or competitor claims outside the exact
   `BUYER_STATE_SINGLE_PRODUCT_PURCHASE_V1` source/profile; the defined profile
   itself remains runtime-unavailable until its named activation gates pass;
-- new-to, lapsed, no-sponsor, and other absence or non-membership claims,
-  because no completeness-capable evidence source is adopted;
 - independent-organic or experimental-control classification inferred from a
   missing influence or exposure record;
 - buyer residence inferred from purchase, store, merchant, routing, device, or
@@ -269,6 +267,23 @@ The following remain unavailable and must evaluate to `INDETERMINATE`:
 - any claim that a local requirement result is a portable qualification proof,
   validator finality, campaign authorization, reward decision, or settlement
   authority.
+
+Absence and non-membership claims (new-to, lapsed, no-sponsor) are not in
+this list. "Has not purchased" means: has not purchased within the Crinkl
+ecosystem. Its evidence source is adopted: the Crinkl anchored purchase tree
+at one signed checkpoint, the declared scope of an
+`EvidenceCompletenessPolicyV1`. Today's result is the evaluator's signed
+answer bound to that checkpoint, proof mode `SIGNED_COVERAGE_ATTESTATION`. An
+evaluator answers `SATISFIED` or `NOT_SATISFIED` from what that tree holds.
+`INDETERMINATE` is for a missing, stale or unverifiable checkpoint, subject
+binding or policy, never for absence as such. The rule is stated in full in
+the [campaign template catalog](../campaigns/campaign-template-catalog.md), reading rule 3.
+
+What remains unavailable for these claims is narrower: a zero-knowledge proof
+of the answer and any portable form of it. `COMMITTED_UNIVERSE_NON_MEMBERSHIP`
+stays reserved, unchanged, for that proof over the same tree. No proof profile
+is registered and its form is open. The statement profile for a brand-level absence
+claim is a Platform candidate and is not yet published on this page.
 
 Existing platform promo booleans, JSON Logic, SQL segment counts, Atlas labels,
 hosted verifier responses, and draft specification objects remain adapter or

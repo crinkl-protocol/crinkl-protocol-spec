@@ -104,9 +104,11 @@ unavailable.
 
 Unsupported count/window changes, category sets, product or brand wildcards,
 ambiguous graphs and unregistered profiles fail closed. Conquest, lapsed and
-new-to-brand rules additionally require an authorized Coverage relation before
-an absence claim can be compiled. Missing Coverage is `INDETERMINATE`, not a
-negative buyer fact.
+new-to-brand rules carry an absence claim. Its Coverage relation is adopted:
+the Crinkl anchored purchase tree at one signed checkpoint (section 7), and
+the claim is answered from what that tree holds. No proof family compiles an
+absence claim yet. A missing, stale or unverifiable checkpoint is
+`INDETERMINATE`, not a negative buyer fact.
 
 The compiler creates no proof, network transaction, Outcome, entitlement,
 reward, settlement or escrow authority. Current local compiler evidence does
@@ -692,6 +694,23 @@ policy, and rule for unresolved or missing sources.
 
 The proof establishes absence only within that declared boundary. It never
 upgrades bounded observable history into global nonexistence.
+
+**Adopted boundary.** For Crinkl, "has not purchased" means: has not purchased
+within the Crinkl ecosystem, and the boundary is the Crinkl anchored purchase
+tree at one signed checkpoint. The checkpoint fixes the issuer and source set,
+the cutoff, the accepted statuses and the corrections applied. The universe is
+exactly what the tree holds at that checkpoint, so an absence statement is
+answered from the tree: a matching purchase held in the window is
+`NOT_SATISFIED`, none is `SATISFIED`, and `INDETERMINATE` is reserved for a
+missing, stale or unverifiable checkpoint, subject binding or policy. The tree
+holds no shopper identity; the subject's purchases are resolved through the
+private subject binding of the evaluation, outside the tree. Today the answer
+is an evaluator-signed result bound to the checkpoint
+(`SIGNED_COVERAGE_ATTESTATION`). A zero-knowledge proof of it
+(`COMMITTED_UNIVERSE_NON_MEMBERSHIP`, over the same tree) is not built and its
+form is open. The tree's leaf layout, checkpoint format and registry are
+internal and not yet published here. The full rule is reading rule 3 of the
+[campaign template catalog](campaign-template-catalog.md).
 
 ## 8. Conformance narratives
 
