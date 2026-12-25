@@ -72,8 +72,12 @@ compilation.
    - a composition with no admitted family, including `ALL` over several
      non-guard requirements, `ANY` and `AT_LEAST`;
    - an absence-bearing requirement (`ABSENCE_NON_MEMBERSHIP`, or any
-     statement whose meaning is "has not purchased") — there is no admitted
-     completeness authority;
+     statement whose meaning is "has not purchased") as a proof-family rule:
+     no registered family proves absence. This rejects the proof-family
+     compilation only. The answer itself is available from the Crinkl
+     purchase tree at a signed checkpoint
+     ([template catalog](campaign-template-catalog.md), reading rule 3) and
+     is carried as an evaluator-signed result, not as a compiled proof rule;
    - a distinct-count statement whose count, window, provenance class or
      context version differs from the frozen family;
    - a product, brand or category set where the family admits one exact

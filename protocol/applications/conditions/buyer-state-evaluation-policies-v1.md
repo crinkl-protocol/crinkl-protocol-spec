@@ -340,6 +340,7 @@ Normative rules:
 - `coverageScopeRef` MUST bind the issuer, merchant/product/category, market, campaign namespace, and time scope needed by the absence statement.
 - `COMMITTED_UNIVERSE_NON_MEMBERSHIP` requires a verifiable non-membership proof against the referenced committed universe.
 - `SIGNED_COVERAGE_ATTESTATION` is a bounded issuer/evaluator claim about declared coverage; it is not proof of the whole world.
+- For Crinkl-issued Spend Tokens the declared scope, in both proof modes, is the Crinkl anchored purchase tree at one signed checkpoint. `coverageStart` is then the later of the start of the absence window and the first day the tree covers. A purchase before the tree's first covered day is outside the declared scope; it is not missing coverage and does not yield `INDETERMINATE`.
 - Missing, partial, stale, mismatched, or unverifiable coverage yields `INDETERMINATE`.
 - External language MUST say “no observed match within the declared scope” unless a stronger separately adopted claim is proven. Global absence is prohibited in v1.
 
